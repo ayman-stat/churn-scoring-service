@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[serve,train,dev]"
+      - run: ruff check src tests notebooks/*.py
+      - run: ruff format --check src tests
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t churnsvc .
+      - name: Smoke test the container
+        shell: bash  # runs with -eo pipefail
+        run: |
+          docker run -d --name svc -p 8000:8000 churnsvc
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf localhost:8000/model | python -m json.tool | head -20
+          curl -sf -X POST localhost:8000/score -H "Content-Type: application/json" \
+            --data @examples/request.json | python -m json.tool
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/score \
+            -H 'Content-Type: application/json' -d '{"customers": []}')" = "422"
+      - if: always()
+        run: docker logs svc || true

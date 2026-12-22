@@ -1,0 +1,10 @@
+.venv
+.data
+.git
+notebooks
+docs
+tests
+mlruns
+mlflow.db
+**/__pycache__
+**/*.egg-info

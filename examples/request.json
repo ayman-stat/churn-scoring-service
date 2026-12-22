@@ -1,0 +1,52 @@
+{
+  "customers": [
+    {
+      "customer_id": "12346",
+      "recency_days": 225.6,
+      "tenure_days": 225.6,
+      "orders_90": 0,
+      "orders_365": 1,
+      "active_months_365": 1,
+      "products_365": 1,
+      "spend_90": 0.0,
+      "spend_365": 0.0,
+      "spend_prev_90": 0.0,
+      "avg_order_value_365": 0.0,
+      "cancel_share_365": 0.5,
+      "avg_gap_days": null,
+      "last_gap_days": null
+    },
+    {
+      "customer_id": "12395",
+      "recency_days": 12.4,
+      "tenure_days": 306.5,
+      "orders_90": 2,
+      "orders_365": 9,
+      "active_months_365": 7,
+      "products_365": 73,
+      "spend_90": 284.85,
+      "spend_365": 1946.49,
+      "spend_prev_90": 583.29,
+      "avg_order_value_365": 216.28,
+      "cancel_share_365": 0.019,
+      "avg_gap_days": 36.8,
+      "last_gap_days": 49.9
+    },
+    {
+      "customer_id": "12348",
+      "recency_days": 148.6,
+      "tenure_days": 338.4,
+      "orders_90": 0,
+      "orders_365": 4,
+      "active_months_365": 4,
+      "products_365": 24,
+      "spend_90": 0.0,
+      "spend_365": 1388.4,
+      "spend_prev_90": 327.0,
+      "avg_order_value_365": 347.1,
+      "cancel_share_365": 0.0,
+      "avg_gap_days": 63.3,
+      "last_gap_days": 70.0
+    }
+  ]
+}
